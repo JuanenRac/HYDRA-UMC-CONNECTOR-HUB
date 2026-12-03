@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+- **The coverage floor of the tests follows the measured value:** it goes from 88 to 91 percent, so a drop in the coverage of the tests is caught by the CI.
+
 ## [0.2.2] - A stricter clear of the emergency stop and safer reads
 
 - **The clear emergency stop is no longer only the caller's word:** when the service reads the cell (`--cell-state-url`), a cell in `SAFE_STOP` or `FAULT` never satisfies `cell.estop.clear`, and `--derive-safety-gates` (off by default) takes that gate from the reading alone. The decision and the audit say `safetyGatesSource`.
