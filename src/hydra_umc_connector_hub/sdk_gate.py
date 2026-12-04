@@ -89,12 +89,12 @@ and independent of the other policy checks above, same standard.
 """
 from __future__ import annotations
 
-import math
 import time
 from dataclasses import dataclass, field
 from typing import Any
 
 from .schema import check_sdk_compatibility, validate_adapter_manifest, validate_against_json_schema_subset
+from hydra_umc_connector_hub.finite import is_finite
 
 # F07 ("gate caducado" scenario, found and closed 2026-09-08): a write/
 # abort request that was constructed a long time ago must not be trusted
@@ -246,7 +246,7 @@ def _policy_denials(manifest: dict[str, Any], capability: dict[str, Any], reques
     # defeating the exact fail-closed guarantee F07's "gate caducado"
     # scenario exists for. Reject a non-finite age explicitly, before the
     # ordinary threshold comparison ever runs.
-    if not math.isfinite(age):
+    if not is_finite(age):
         denials.append(f"this request's own age is not a finite number ({age!r}) - refusing to trust it as fresh")
     elif age < -MAX_CLOCK_SKEW_SECONDS:
         denials.append(
