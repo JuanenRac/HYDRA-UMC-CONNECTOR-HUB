@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The SDK is pinned to its release 0.8.0.0:** every reference to HYDRA-UMC-SDK in this repository (dependency and workflows) names that tag.
+
 - **A web page can no longer use this service through the browser of its own machine:** with no token configured, a page opened on the same computer could point its domain at 127.0.0.1 (DNS rebinding) and read from and post to the API. While the service listens on loopback with no token, a request whose `Host` or `Origin` header does not name this machine now gets `421`; `HYDRA_UMC_CONNECTOR_HUB_ALLOWED_HOSTS` lists other names to accept (comma separated). A service with a token is not affected.
 
 - **The gate service no longer records the caller's word as an observation:** `observedMachineState` in the request of `POST /gate/evaluate` still counts for the decision, but the answer and the audit chain now say `observed: false` and `machineStateSource: "attested"`, because the service reads no machine itself.
