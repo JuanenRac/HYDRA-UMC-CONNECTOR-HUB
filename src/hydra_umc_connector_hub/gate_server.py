@@ -53,6 +53,17 @@ from .registry import load_full_manifest
 from .sdk_gate import CapabilityCallRequest, CapabilityGateError, SdkUnavailableError, evaluate_capability_call
 from .service_metrics import MetricsHandlerMixin
 
+
+class _NoRedirects(urllib.request.HTTPRedirectHandler):
+    """A 3xx answer is an error, never a new request: urllib would copy the credential to whatever address the answer names."""
+
+    def redirect_request(self, *args: object, **kwargs: object) -> None:
+        return None
+
+
+_open_url = urllib.request.build_opener(_NoRedirects()).open
+
+
 MAX_BODY_BYTES = 64 * 1024
 DEFAULT_CELL_STATE_MAX_AGE_S = 5.0
 # The safety gate that the state of the cell answers by itself, and the states that say the emergency stop is not clear.
@@ -72,7 +83,7 @@ def http_cell_state_provider(url: str, token: str | None = None, *, timeout: flo
     def read() -> tuple[str, float]:
         request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"} if token else {})
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310 - the operator chose this URL at start
+            with _open_url(request, timeout=timeout) as response:  # noqa: S310 - the operator chose this URL at start
                 body = json.loads(response.read(64 * 1024).decode("utf-8"))
         except (OSError, ValueError, http.client.HTTPException) as exc:
             raise CellStateError(f"the cell state cannot be read: {exc}") from exc
@@ -330,7 +341,7 @@ def _forward_to_lake(config: GateServiceConfig, decision: dict[str, Any], at_ms:
             headers["Authorization"] = f"Bearer {config.datalake_token}"
         request = urllib.request.Request(f"{config.datalake_url}/ingest", data=json.dumps(sample).encode("utf-8"), headers=headers, method="POST")
         try:
-            urllib.request.urlopen(request, timeout=2).close()  # noqa: S310 - the operator chose this URL at start
+            _open_url(request, timeout=2).close()  # noqa: S310 - the operator chose this URL at start
         except OSError:
             pass  # best effort: the chain on disk is the record
 
