@@ -148,6 +148,8 @@ def _decide(config: "GateServiceConfig", body: dict[str, Any], caller: Identity 
         "evidenceErrors": [],
         "observed": False,
         "cellStateSource": None,
+        # this service reads no machine: whatever the body says about its state is the caller's word, never an observation
+        "machineStateSource": "attested" if isinstance(body.get("observedMachineState"), str) else None,
         "caller": caller.as_audit() if caller is not None else None,
         "confirmation": None,
     }
@@ -225,7 +227,8 @@ def _decide(config: "GateServiceConfig", body: dict[str, Any], caller: Identity 
         return decision
     if confirmation is not None and not result.allowed:
         config.confirmation_ledger.release(confirmation.jti)  # nothing went on, so the confirmation is not spent
-    decision.update(allowed=result.allowed, reason=result.reason, evidenceErrors=list(result.evidence_errors), observed=result.observed)
+    # `observed` stays False: the SDK gate counts any observed state it is handed, and here it came from the caller (`machineStateSource`)
+    decision.update(allowed=result.allowed, reason=result.reason, evidenceErrors=list(result.evidence_errors))
     return decision
 
 
@@ -494,7 +497,7 @@ def make_handler(config: GateServiceConfig) -> type[BaseHTTPRequestHandler]:
                 return
             config.count(bool(decision["allowed"]))
             _forward_to_lake(config, decision, int(time.time() * 1000))
-            answer = {k: decision[k] for k in ("allowed", "reason", "evidenceErrors", "observed", "cellStateSource", "confirmation")}
+            answer = {k: decision[k] for k in ("allowed", "reason", "evidenceErrors", "observed", "machineStateSource", "cellStateSource", "confirmation")}
             answer["auditSeq"] = record["seq"]
             self._send_json(200, answer)
 

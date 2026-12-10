@@ -242,7 +242,9 @@ class GateServiceTests(unittest.TestCase):
         status, answer = self._call(base, "POST", "/gate/evaluate", self.GOOD)
         self.assertEqual(status, 200)
         self.assertTrue(answer["allowed"], answer)
-        self.assertTrue(answer["observed"])
+        # what the caller says about the machine is recorded as its word, not as something this service observed
+        self.assertFalse(answer["observed"])
+        self.assertEqual(answer["machineStateSource"], "attested")
         self.assertEqual(answer["cellStateSource"], "attested")
         # the machine is not idle: the SDK gate says no
         busy = dict(self.GOOD, observedMachineState="RUNNING", jobId="job-2")
