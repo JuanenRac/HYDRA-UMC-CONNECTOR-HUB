@@ -24,6 +24,7 @@ from urllib.parse import urlsplit
 from . import __version__
 from .health_probe import Place, ProbeCache, ProbeProfileError, active_probes_enabled, run_health_check
 from .registry import build_catalog, catalog_snapshot_version, load_full_manifest, verify_catalog_owners
+from .host_guard import HostGuardMixin
 from .service_metrics import MetricsHandlerMixin
 
 
@@ -48,7 +49,7 @@ def _make_handler(
 ) -> type[BaseHTTPRequestHandler]:
     probe_cache = ProbeCache(probe_cache_s)
 
-    class CatalogRequestHandler(MetricsHandlerMixin, BaseHTTPRequestHandler):
+    class CatalogRequestHandler(HostGuardMixin, MetricsHandlerMixin, BaseHTTPRequestHandler):
         server_version = "HydraUmcConnectorHubCatalog"
         metrics_service = "hydra-umc-connector-hub"
         metrics_version = __version__

@@ -51,6 +51,7 @@ from .gate_audit import GateAudit, GateAuditError
 from .identity import DECIDE_ROLES, LOOPBACK_ROLE, MIN_KEY_LENGTH, Identity, IdentityError, TokenVerifier, is_loopback, require_role
 from .registry import load_full_manifest
 from .sdk_gate import CapabilityCallRequest, CapabilityGateError, SdkUnavailableError, evaluate_capability_call
+from .host_guard import HostGuardMixin
 from .service_metrics import MetricsHandlerMixin
 
 
@@ -352,11 +353,15 @@ def _forward_to_lake(config: GateServiceConfig, decision: dict[str, Any], at_ms:
 
 
 def make_handler(config: GateServiceConfig) -> type[BaseHTTPRequestHandler]:
-    class GateHandler(MetricsHandlerMixin, BaseHTTPRequestHandler):
+    class GateHandler(HostGuardMixin, MetricsHandlerMixin, BaseHTTPRequestHandler):
         server_version = "HydraUmcConnectorHubGate"
         metrics_service = "hydra-umc-connector-hub"
         metrics_version = __version__
         timeout = 15.0
+
+        def has_credential(self) -> bool:
+            # open only while a caller of this machine is answered without a token (the switch can change while it runs)
+            return not config.allow_loopback_no_identity
 
         def _send_json(self, status: int, payload: Any) -> None:
             body = json.dumps(payload).encode("utf-8")
