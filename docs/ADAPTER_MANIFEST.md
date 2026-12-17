@@ -21,7 +21,7 @@ enforced.
 | `idempotency` | string | One of `none`, `idempotent`, `at-least-once`, `exactly-once` - a closed, real vocabulary, not an open string. |
 | `evidenceSchema` | object | A structural description of what a capability call returns as evidence. Non-empty. |
 | `sdkCompatibility` | string | A minimum version of this ecosystem's own SDK contract, `">=MAJOR.MINOR.PATCH"` (optionally with a fourth `.BUILD` component, as the ecosystem's versions have from 0.8.0 on), e.g. `">=0.1.0"`. |
-| `ownerProject` | string | The real HYDRA-UMC/URTC repository that implements this adapter, e.g. `HYDRA-UMC-OPCUA-SERVER`. Never an invented or aspirational project name. |
+| `ownerProject` | string | The real HYDRA-UMC/URTC repository that implements this adapter, e.g. `HYDRA-UMC-OPCUA-SERVER` (or, exactly, `EH3D-HYDRA-BRIDGE` from the neighbouring EH3D ecosystem). Never an invented or aspirational project name. |
 
 ## Capabilities
 

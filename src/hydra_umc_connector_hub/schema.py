@@ -53,7 +53,15 @@ _SAFE_ADAPTER_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
 # deeper "does that project actually exist and self-identify with this
 # name" check is registry.py's own verify_catalog_owners(), which needs
 # a real ecosystem root this module has no business knowing about.
-PROJECT_NAME_PATTERN = re.compile(r"^(HYDRA-UMC|URTC)(-[A-Z0-9-]+)?$")
+#
+# Besides that family, a short closed list of owners from a neighbouring
+# ecosystem is accepted by EXACT name (never by prefix), so a project of
+# another ecosystem can be checked against this hub without opening the
+# pattern to everything that starts with its prefix.
+EXTERNAL_OWNER_PROJECTS = ("EH3D-HYDRA-BRIDGE",)
+PROJECT_NAME_PATTERN = re.compile(
+    r"^((HYDRA-UMC|URTC)(-[A-Z0-9-]+)?|" + "|".join(re.escape(name) for name in EXTERNAL_OWNER_PROJECTS) + r")$"
+)
 
 # The real idempotency vocabulary this contract uses - deliberately a
 # fixed, closed set (like `redaction_level` in HYDRA-UMC-OPS-AGENT's own
@@ -239,7 +247,7 @@ def validate_adapter_manifest(data: Any) -> list[str]:
     owner_project = data.get("ownerProject")
     if isinstance(owner_project, str) and owner_project.strip() and not PROJECT_NAME_PATTERN.fullmatch(owner_project):
         errors.append(
-            f"'ownerProject' must be a real HYDRA-UMC-*/URTC-* project name, got {owner_project!r} - "
+            f"'ownerProject' must be a real HYDRA-UMC-*/URTC-* project name (or one of {EXTERNAL_OWNER_PROJECTS}), got {owner_project!r} - "
             "a self-declared owner is not enough on its own, but it must at least look like a real one"
         )
 
