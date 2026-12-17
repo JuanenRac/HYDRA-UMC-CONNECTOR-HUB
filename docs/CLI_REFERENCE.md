@@ -55,7 +55,8 @@ silently dropped. Exit code `0` only if `invalidFiles` is empty (and, when
 
 `ownerProject` is only ever shape-checked by
 `validate_adapter_manifest()` itself (does it look like a real
-`HYDRA-UMC-*`/`URTC-*` project name) - the real second half is
+`HYDRA-UMC-*`/`URTC-*` project name, or exactly `EH3D-HYDRA-BRIDGE`, the
+one accepted owner from a neighbouring ecosystem) - the real second half is
 `--ecosystem-root`, an optional path to a real directory of sibling
 project checkouts. When given, every entry's own `ownerProject` is
 verified for real against that project's own `hydra-umc.project.json`

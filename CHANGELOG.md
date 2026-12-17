@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A bridge of the EH3D ecosystem can be verified against this hub:** `ownerProject` now also accepts exactly `EH3D-HYDRA-BRIDGE` (a closed list, `EXTERNAL_OWNER_PROJECTS`, never a prefix), in the validator, the published JSON Schema, `catalog`/`serve-catalog --ecosystem-root` and `collect`; it is still checked against the `hydra-umc.project.json` of that checkout like every other owner, and every other name outside the `HYDRA-UMC-*`/`URTC-*` family is still refused. New tests cover the exact name, near misses, the schema/validator agreement, the owner check and the collector.
+
 - **The shared tool lock no longer names the removed workflow:** `tools/shared_tools.lock.json` drops `dashboard-dispatch.yml`, which is not part of the repository any more.
 
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
