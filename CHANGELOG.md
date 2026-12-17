@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The shared project tool is refreshed:** `doctor` counts a CHANGELOG note written right under the version heading, and the ecosystem release check reports a clear problem when `repositories` is not a list.
 - **The README is regenerated from its source:** the iOS app is listed as SwiftUI in the related repositories, in the eight languages.
 
 - **A bridge of the EH3D ecosystem can be verified against this hub:** `ownerProject` now also accepts exactly `EH3D-HYDRA-BRIDGE` (a closed list, `EXTERNAL_OWNER_PROJECTS`, never a prefix), in the validator, the published JSON Schema, `catalog`/`serve-catalog --ecosystem-root` and `collect`; it is still checked against the `hydra-umc.project.json` of that checkout like every other owner, and every other name outside the `HYDRA-UMC-*`/`URTC-*` family is still refused. New tests cover the exact name, near misses, the schema/validator agreement, the owner check and the collector.
