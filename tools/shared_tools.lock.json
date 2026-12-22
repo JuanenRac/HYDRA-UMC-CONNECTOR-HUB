@@ -10,7 +10,7 @@
     ".github/actions/hydra-baseline/action.yml": "07c7146eeddcab37e3bb5277e811ccd35dec78a15e38add482c05b333242b077",
     "bump_manifest_version.py": "25cc896936eabf025810c2ee4cf81a250e6ef4a64b2d59c789859a7f2b913cb6",
     "src/hydra_umc_connector_hub/service_metrics.py": "aae9a8bd7f5be971431bc3a4af806ea889fcf998447f56f9e03b3a770b0a4cbb",
-    "tools/_doc_policy.py": "8a60e7cb503b8d3e3d349eec3cd864f37d925372a5f9e9b8961a948c12dd1b0d",
+    "tools/_doc_policy.py": "65ad1e1ad6b99ceb3632622b4d5f37b06353db6a7c2971f53006fae3c6165d2f",
     "tools/_readme_parity.py": "611013c90977c3bcacbae3686a970cd536bf4bbdf85b101900a41a5b47115d6e",
     "tools/build_test.py": "a94f109778a8b2d7b4628236af11c54b2b548b396d5564ae43349ec1ff35d4bc",
     "tools/ci_validate.py": "71e7923896de479b0ad8b412f0d601f44f77af15999cbd3b10425dc7f69d2412",
