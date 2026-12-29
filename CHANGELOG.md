@@ -12,6 +12,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The SDK is pinned to its release 0.8.0.2: every reference to HYDRA-UMC-SDK in this repository names the tag v0.8.0.2.
 - The lock of the shared tools records the current text of `tools/status_lights.py` and `tools/universal_readme_check.py`.
 - The name and e-mail of the author are now in the file headers.
 - **The shared documentation policy is refreshed:** the build-script check no longer raises an error when `package.json` or its `scripts` is not an object; it reports a clear problem instead.
