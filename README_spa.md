@@ -209,6 +209,16 @@ la superficie de comandos completa y real.
   estructurales y `http.server`. Solo `gate` sobre una capacidad
   `write`/`abort` necesita el extra opcional `[sdk]`.
 
+## 🖼️ Capturas de pantalla
+
+Capturadas en un banco de pruebas con datos de ejemplo inventados y sin ninguna instalación real detrás.
+
+<p align="center">
+  <img src="images/screenshots/catalog.png" alt="Catálogo de adaptadores" width="100%">
+</p>
+
+<p align="center"><em>`catalog` lista los manifiestos de adaptadores de la carpeta con su protocolo y capacidades.</em></p>
+
 ## 🔒 Seguridad y protección
 
 | Amenaza | Defensa | Dónde |
@@ -331,7 +341,7 @@ HYDRA-UMC-CONNECTOR-HUB/
 ├── fixtures/                                    diez manifiestos de adaptador reales y los inválidos
 ├── schemas/                                     el JSON Schema publicado
 ├── tools/                                       ejecutor de compilación y pruebas, subida de versión, validador de CI, generadores y comprobaciones de README e imágenes
-├── images/                                      banner y las imágenes del README
+├── images/                                      Banner y capturas del README
 ├── .github/                                     flujo de CI y plantillas de incidencias
 ├── pyproject.toml                               metadatos del paquete y dependencias
 ├── hydra-umc.project.json                       manifiesto: versión, madurez, familia

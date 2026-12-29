@@ -195,6 +195,16 @@ O **HYDRA-UMC-CONNECTOR-HUB** descreve como as máquinas externas se ligam ao ec
   estruturais simples em Python e `http.server`. Só o `gate` numa capacidade
   `write`/`abort` precisa do extra opcional `[sdk]`.
 
+## 🖼️ Capturas de ecrã
+
+Capturadas numa bancada de testes com dados de exemplo inventados e sem qualquer instalação real por trás.
+
+<p align="center">
+  <img src="images/screenshots/catalog.png" alt="Catálogo de adaptadores" width="100%">
+</p>
+
+<p align="center"><em>`catalog` lista os manifestos de adaptadores da pasta com o protocolo e as capacidades.</em></p>
+
 ## 🔒 Segurança e proteção
 
 | Ameaça | Defesa | Onde |
@@ -314,7 +324,7 @@ HYDRA-UMC-CONNECTOR-HUB/
 ├── fixtures/                                    dez manifestos de adaptador reais e os inválidos
 ├── schemas/                                     o JSON Schema publicado
 ├── tools/                                       executor de compilação e testes, subida de versão, validador de CI, geradores e verificações de README e imagens
-├── images/                                      faixa e imagens do README
+├── images/                                      Banner e capturas do README
 ├── .github/                                     fluxo de CI e modelos de questões
 ├── pyproject.toml                               metadados do pacote e dependências
 ├── hydra-umc.project.json                       manifesto: versão, maturidade, família

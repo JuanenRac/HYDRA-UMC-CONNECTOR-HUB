@@ -195,6 +195,16 @@ command surface.
   Python structural checks, and `http.server`. Only `gate` on a
   `write`/`abort` capability needs the optional `[sdk]` extra.
 
+## 🖼️ Screenshots
+
+Captured on a test bench with made-up sample data and no real installation behind them.
+
+<p align="center">
+  <img src="images/screenshots/catalog.png" alt="Adapter catalog" width="100%">
+</p>
+
+<p align="center"><em>`catalog` lists the adapter manifests of the folder with their protocol and capabilities.</em></p>
+
 ## 🔒 Security & Safety
 
 | Threat | Defence | Where |
@@ -315,7 +325,7 @@ HYDRA-UMC-CONNECTOR-HUB/
 ├── fixtures/                                    ten real adapter manifests and the invalid ones
 ├── schemas/                                     the published JSON Schema
 ├── tools/                                       build and test runner, version bump, CI validator, README and picture generators and checks
-├── images/                                      banner and the pictures of the README
+├── images/                                      README banner and screenshots
 ├── .github/                                     CI workflow and issue templates
 ├── pyproject.toml                               package metadata and dependencies
 ├── hydra-umc.project.json                       manifest: version, maturity, family

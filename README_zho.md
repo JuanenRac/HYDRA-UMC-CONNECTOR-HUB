@@ -117,6 +117,16 @@ CERTIFIED adapterId='cnc-grbl' certificationId='...' -> certifications/cnc-grbl_
 - **十个 fixture 都指向真实的所有者项目，绝非凭空捏造。** `fixtures/*.json` 中的每一个 `ownerProject` 都是本生态系统中一个真实存在的仓库(见相关项目章节)——这是一份真实的注册模板，而非空想出来的。
 - **核心部分仅使用标准库。** `validate`/`catalog`/`serve-catalog`/`certify`/`certifications` 完全不需要任何依赖——`json`、纯 Python 结构性检查，以及 `http.server`。只有在一个 `write`/`abort` 能力上使用 `gate` 时才需要可选的 `[sdk]` extra。
 
+## 🖼️ 屏幕截图
+
+在测试台上使用虚构的示例数据截取，背后没有真实的安装。
+
+<p align="center">
+  <img src="images/screenshots/catalog.png" alt="适配器目录" width="100%">
+</p>
+
+<p align="center"><em>`catalog` 列出文件夹中的适配器清单及其协议和能力。</em></p>
+
 ## 🔒 安全与防护
 
 | 威胁 | 防御 | 位置 |
@@ -218,7 +228,7 @@ HYDRA-UMC-CONNECTOR-HUB/
 ├── fixtures/                                    十个真实的适配器清单及无效示例
 ├── schemas/                                     已发布的 JSON Schema
 ├── tools/                                       构建与测试运行器、版本提升、CI 校验、README 与图片的生成和检查
-├── images/                                      横幅图与 README 的图片
+├── images/                                      README 横幅和截图
 ├── .github/                                     CI 工作流和 Issue 模板
 ├── pyproject.toml                               包元数据与依赖
 ├── hydra-umc.project.json                       清单：版本、成熟度、系列
