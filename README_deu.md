@@ -214,6 +214,16 @@ echte Befehlsoberfläche.
   strukturellen Prüfungen und `http.server`. Nur `gate` bei einer
   `write`/`abort`-Fähigkeit benötigt das optionale `[sdk]`-Extra.
 
+## 🖼️ Screenshots
+
+Aufgenommen auf einem Prüfstand mit erfundenen Beispieldaten und ohne eine echte Anlage dahinter.
+
+<p align="center">
+  <img src="images/screenshots/catalog.png" alt="Adapterkatalog" width="100%">
+</p>
+
+<p align="center"><em>`catalog` listet die Adapter-Manifeste des Ordners mit Protokoll und Fähigkeiten auf.</em></p>
+
 ## 🔒 Sicherheit und Schutz
 
 | Bedrohung | Abwehr | Wo |
@@ -338,7 +348,7 @@ HYDRA-UMC-CONNECTOR-HUB/
 ├── fixtures/                                    zehn echte Adapter-Manifeste und die ungültigen
 ├── schemas/                                     das veröffentlichte JSON-Schema
 ├── tools/                                       Build- und Testläufer, Versionserhöhung, CI-Prüfer, README- und Bildgeneratoren samt Prüfungen
-├── images/                                      Banner und die Bilder der README
+├── images/                                      README-Banner und Screenshots
 ├── .github/                                     CI-Workflow und Issue-Vorlagen
 ├── pyproject.toml                               Paketmetadaten und Abhängigkeiten
 ├── hydra-umc.project.json                       Manifest: Version, Reifegrad, Familie

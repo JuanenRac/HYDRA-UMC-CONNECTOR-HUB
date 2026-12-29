@@ -211,6 +211,16 @@ pour la surface de commandes complète et réelle.
   vérifications structurelles, et `http.server`. Seul `gate` sur une
   capacité `write`/`abort` nécessite l'extra optionnel `[sdk]`.
 
+## 🖼️ Captures d'écran
+
+Capturées sur un banc d'essai avec des données d'exemple fictives et sans installation réelle derrière.
+
+<p align="center">
+  <img src="images/screenshots/catalog.png" alt="Catalogue des adaptateurs" width="100%">
+</p>
+
+<p align="center"><em>`catalog` liste les manifestes d'adaptateurs du dossier avec leur protocole et leurs capacités.</em></p>
+
 ## 🔒 Sécurité et protection
 
 | Menace | Défense | Où |
@@ -334,7 +344,7 @@ HYDRA-UMC-CONNECTOR-HUB/
 ├── fixtures/                                    dix vrais manifestes d'adaptateur et les invalides
 ├── schemas/                                     le JSON Schema publié
 ├── tools/                                       exécuteur de build et de tests, montée de version, validateur CI, générateurs et vérifications des README et des images
-├── images/                                      bannière et images du README
+├── images/                                      Bannière et captures du README
 ├── .github/                                     workflow CI et modèles de tickets
 ├── pyproject.toml                               métadonnées du paquet et dépendances
 ├── hydra-umc.project.json                       manifeste : version, maturité, famille

@@ -1,0 +1,27 @@
+{
+  "screens": [
+    {
+      "file": "catalog.png",
+      "alt": {
+        "en": "Adapter catalog",
+        "es": "Catálogo de adaptadores",
+        "fr": "Catalogue des adaptateurs",
+        "it": "Catalogo degli adattatori",
+        "de": "Adapterkatalog",
+        "zh": "适配器目录",
+        "ja": "アダプターカタログ",
+        "pt": "Catálogo de adaptadores"
+      },
+      "caption": {
+        "en": "`catalog` lists the adapter manifests of the folder with their protocol and capabilities.",
+        "es": "`catalog` lista los manifiestos de adaptadores de la carpeta con su protocolo y capacidades.",
+        "fr": "`catalog` liste les manifestes d'adaptateurs du dossier avec leur protocole et leurs capacités.",
+        "it": "`catalog` elenca i manifest degli adattatori della cartella con protocollo e capacità.",
+        "de": "`catalog` listet die Adapter-Manifeste des Ordners mit Protokoll und Fähigkeiten auf.",
+        "zh": "`catalog` 列出文件夹中的适配器清单及其协议和能力。",
+        "ja": "`catalog` はフォルダー内のアダプターマニフェストをプロトコルと機能付きで一覧表示します。",
+        "pt": "`catalog` lista os manifestos de adaptadores da pasta com o protocolo e as capacidades."
+      }
+    }
+  ]
+}

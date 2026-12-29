@@ -206,6 +206,16 @@ CERTIFIED adapterId='cnc-grbl' certificationId='...' -> certifications/cnc-grbl_
   Python、そして `http.server` です。`write`/`abort` 能力に対する
   `gate` だけが、オプションの `[sdk]` extra を必要とします。
 
+## 🖼️ スクリーンショット
+
+テストベンチで架空のサンプルデータを使って撮影したもので、実際の設備は接続されていません。
+
+<p align="center">
+  <img src="images/screenshots/catalog.png" alt="アダプターカタログ" width="100%">
+</p>
+
+<p align="center"><em>`catalog` はフォルダー内のアダプターマニフェストをプロトコルと機能付きで一覧表示します。</em></p>
+
 ## 🔒 セキュリティと安全
 
 | 脅威 | 防御 | 場所 |
@@ -329,7 +339,7 @@ HYDRA-UMC-CONNECTOR-HUB/
 ├── fixtures/                                    実際のアダプターマニフェスト 10 件と無効な例
 ├── schemas/                                     公開された JSON スキーマ
 ├── tools/                                       ビルド・テスト実行、バージョン引き上げ、CI 検証、README と図の生成・検査
-├── images/                                      バナーと README の図
+├── images/                                      README のバナーとスクリーンショット
 ├── .github/                                     CI ワークフローと Issue テンプレート
 ├── pyproject.toml                               パッケージのメタデータと依存関係
 ├── hydra-umc.project.json                       マニフェスト：バージョン・成熟度・ファミリー
