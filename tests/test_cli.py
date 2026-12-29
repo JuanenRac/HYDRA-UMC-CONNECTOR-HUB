@@ -226,7 +226,7 @@ class CliCertifyTests(unittest.TestCase):
             with contextlib.redirect_stdout(stdout):
                 exit_code = main([
                     "certify", str(FIXTURES_DIR / "cnc-grbl.json"),
-                    "--machine-model", "Genmitsu 3018-PROVer", "--certified-by", "Juan Enrique",
+                    "--machine-model", "Genmitsu 3018-PROVer", "--certified-by", "Jane Operator",
                     "--evidence-file", str(evidence_path), "--out-dir", tmp,
                 ])
             self.assertEqual(exit_code, 0)

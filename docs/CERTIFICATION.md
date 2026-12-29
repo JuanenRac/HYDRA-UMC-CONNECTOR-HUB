@@ -52,7 +52,7 @@ blocked rather than pretending a stub proves something it does not.
 
 ```
 $ hydra-umc-connector-hub certify fixtures/cnc-grbl.json \
-    --machine-model "Genmitsu 3018-PROVer" --certified-by "Juan Enrique" \
+    --machine-model "Genmitsu 3018-PROVer" --certified-by "Jane Operator" \
     --evidence-file real-grbl-status.json --out-dir certifications/
 CERTIFIED adapterId='cnc-grbl' certificationId='a1b2c3d4e5f6...' -> certifications/cnc-grbl__a1b2c3d4e5f6....json
 
@@ -62,7 +62,7 @@ $ hydra-umc-connector-hub certifications --dir certifications/ --adapter-id cnc-
     "certificationId": "a1b2c3d4e5f6...",
     "adapterId": "cnc-grbl",
     "machineModel": "Genmitsu 3018-PROVer",
-    "certifiedBy": "Juan Enrique",
+    "certifiedBy": "Jane Operator",
     "certifiedAt": "2026-...T...+00:00",
     "evidence": { "status": "Idle", "machinePosition": [0.0, 0.0, 0.0] },
     "notes": ""
