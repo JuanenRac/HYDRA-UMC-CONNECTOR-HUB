@@ -129,7 +129,7 @@ $ hydra-umc-connector-hub gate fixtures/cnc-grbl.json --capability grblStatus \
 {"allowed": true, "reason": "read capabilities are not subject to the motion safety gate", "evidenceErrors": []}
 
 $ hydra-umc-connector-hub certify fixtures/cnc-grbl.json --machine-model "Genmitsu 3018-PROVer" \
-    --certified-by "Juan Enrique" --evidence-file real-status.json --out-dir certifications/
+    --certified-by "Jane Operator" --evidence-file real-status.json --out-dir certifications/
 CERTIFIED adapterId='cnc-grbl' certificationId='...' -> certifications/cnc-grbl__....json
 ```
 

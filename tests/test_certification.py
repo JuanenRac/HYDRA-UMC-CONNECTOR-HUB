@@ -38,7 +38,7 @@ class CertifyAdapterTests(unittest.TestCase):
         record = certify_adapter(
             manifest,
             machine_model="Genmitsu 3018-PROVer",
-            certified_by="Juan Enrique",
+            certified_by="Jane Operator",
             evidence={"status": "Idle", "machinePosition": [0.0, 0.0, 0.0]},
         )
         self.assertEqual(record.adapter_id, "cnc-grbl")
@@ -51,7 +51,7 @@ class CertifyAdapterTests(unittest.TestCase):
             certify_adapter(
                 manifest,
                 machine_model="Genmitsu 3018-PROVer",
-                certified_by="Juan Enrique",
+                certified_by="Jane Operator",
                 evidence={"status": 12345},  # wrong type, per the fixture's own evidenceSchema
             )
         self.assertIn("expected string", str(ctx.exception))
@@ -72,7 +72,7 @@ class SaveAndLoadCertificationRecordsTests(unittest.TestCase):
         manifest = _load("industrial-mqtt.json")
         with tempfile.TemporaryDirectory() as tmp:
             record = certify_adapter(
-                manifest, machine_model="Mosquitto on a real gateway PC", certified_by="Juan Enrique", evidence={}
+                manifest, machine_model="Mosquitto on a real gateway PC", certified_by="Jane Operator", evidence={}
             )
             path = save_certification_record(record, tmp)
             self.assertTrue(Path(path).is_file())
@@ -83,8 +83,8 @@ class SaveAndLoadCertificationRecordsTests(unittest.TestCase):
     def test_multiple_certifications_of_the_same_adapter_all_survive_side_by_side(self):
         manifest = _load("industrial-mqtt.json")
         with tempfile.TemporaryDirectory() as tmp:
-            first = certify_adapter(manifest, machine_model="Gateway A", certified_by="Juan", evidence={})
-            second = certify_adapter(manifest, machine_model="Gateway B", certified_by="Juan", evidence={})
+            first = certify_adapter(manifest, machine_model="Gateway A", certified_by="Alex", evidence={})
+            second = certify_adapter(manifest, machine_model="Gateway B", certified_by="Alex", evidence={})
             save_certification_record(first, tmp)
             save_certification_record(second, tmp)
             loaded = load_certification_records(tmp, adapter_id="industrial-mqtt")
@@ -164,7 +164,7 @@ class AppendOnlyCertificationStoreTests(unittest.TestCase):
     def test_saving_the_same_record_twice_with_different_content_is_refused(self):
         manifest = _load("industrial-mqtt.json")
         with tempfile.TemporaryDirectory() as tmp:
-            record = certify_adapter(manifest, machine_model="Gateway A", certified_by="Juan", evidence={})
+            record = certify_adapter(manifest, machine_model="Gateway A", certified_by="Alex", evidence={})
             path = save_certification_record(record, tmp)
             original_bytes = Path(path).read_text(encoding="utf-8")
             tampered = _replace(record, notes="a completely different note, added after the fact")
@@ -176,7 +176,7 @@ class AppendOnlyCertificationStoreTests(unittest.TestCase):
     def test_saving_the_exact_same_record_twice_is_a_harmless_idempotent_no_op(self):
         manifest = _load("industrial-mqtt.json")
         with tempfile.TemporaryDirectory() as tmp:
-            record = certify_adapter(manifest, machine_model="Gateway A", certified_by="Juan", evidence={})
+            record = certify_adapter(manifest, machine_model="Gateway A", certified_by="Alex", evidence={})
             first_path = save_certification_record(record, tmp)
             second_path = save_certification_record(record, tmp)  # identical content - must not raise
             self.assertEqual(first_path, second_path)

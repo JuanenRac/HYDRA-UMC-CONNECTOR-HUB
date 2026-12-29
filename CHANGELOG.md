@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **Sample data:** the tests and examples use invented names and addresses.
+
 ### Added
 
 - A screenshot of the command line in the README, in the eight languages, from a real run with made-up sample data.
