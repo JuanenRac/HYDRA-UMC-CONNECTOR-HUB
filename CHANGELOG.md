@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The README files in the eight languages state the current number of automated tests, 403.
 - **Sample data:** the tests and examples use invented names and addresses.
 
 ### Added
