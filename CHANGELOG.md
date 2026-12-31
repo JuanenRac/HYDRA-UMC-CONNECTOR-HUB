@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.5] - An abort is never refused because of the cell
+
 ### Fixed
 
 - **An abort is never refused because of the cell:** with the cell in safe stop or fault, or with its state service not answering, the permission gate now allows an `abort` capability, and answers it even if the audit file cannot be written.
