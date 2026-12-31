@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **An abort is never refused because of the cell:** with the cell in safe stop or fault, or with its state service not answering, the permission gate now allows an `abort` capability, and answers it even if the audit file cannot be written.
+- **A line separator in a request no longer stops the gate from starting again:** the audit file is written in ASCII and read back line by line on the newline only.
+
 ### Changed
 
 - The README files in the eight languages state the current number of automated tests, 403.

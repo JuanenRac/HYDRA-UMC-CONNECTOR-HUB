@@ -35,7 +35,7 @@ class GateAuditError(ValueError):
 
 
 def _canonical(value: Any) -> bytes:
-    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8", "surrogatepass")
 
 
 def _hash_of(record: dict[str, Any]) -> str:
@@ -83,7 +83,7 @@ class GateAudit:
         self._last = GENESIS
         if self._path.exists():
             records: list[dict[str, Any]] = []
-            for number, line in enumerate(self._path.read_text(encoding="utf-8").splitlines(), start=1):
+            for number, line in enumerate(self._path.read_text(encoding="utf-8").split("\n"), start=1):
                 if not line.strip():
                     continue
                 try:
@@ -123,7 +123,7 @@ class GateAudit:
             record["hash"] = _hash_of(record)
             if self._key is not None:
                 record["seal"] = _seal_of(self._key, record["hash"])
-            line = json.dumps(record, sort_keys=True, ensure_ascii=False) + "\n"
+            line = json.dumps(record, sort_keys=True) + "\n"  # ASCII: no character of a request can break a line
             try:
                 with open(self._path, "a", encoding="utf-8") as handle:
                     handle.write(line)
