@@ -215,13 +215,15 @@ def _policy_denials(manifest: dict[str, Any], capability: dict[str, Any], reques
     reason found, never just the first - same style as
     `validate_adapter_manifest`'s own error list."""
     denials: list[str] = []
+    # an abort asks to stop: nothing about the state of the cell may refuse it
+    abort = capability.get("mode") == "abort"
 
     required_permission = capability.get("requiredPermission")
     if required_permission and required_permission not in request.granted_permissions:
         denials.append(f"caller lacks required permission {required_permission!r}")
 
     required_cell_state = capability.get("requiredCellState")
-    if required_cell_state and required_cell_state != "any" and request.cell_mode != required_cell_state:
+    if not abort and required_cell_state and required_cell_state != "any" and request.cell_mode != required_cell_state:
         denials.append(
             f"cell is not in the required mode {required_cell_state!r} for this capability "
             f"(current cell mode: {request.cell_mode!r})"
@@ -230,7 +232,8 @@ def _policy_denials(manifest: dict[str, Any], capability: dict[str, Any], reques
     if capability.get("requiresHumanConfirmation") is True and not request.human_confirmed:
         denials.append("this capability requires explicit human confirmation, which was not given")
 
-    missing_gates = [gate for gate in manifest.get("requiredSafetyGates", []) if gate not in request.satisfied_safety_gates]
+    required_gates = [] if abort else manifest.get("requiredSafetyGates", [])
+    missing_gates = [gate for gate in required_gates if gate not in request.satisfied_safety_gates]
     if missing_gates:
         denials.append(f"required safety gate(s) not satisfied: {', '.join(missing_gates)}")
 
@@ -310,6 +313,9 @@ def evaluate_capability_call(manifest: dict[str, Any], request: CapabilityCallRe
             # through to the shared evidence check below like any other
             # decision.
             allowed, reason = False, "; ".join(policy_denials)
+        elif mode == "abort":
+            # no SDK, cell reading or machine reading is needed to ask for a stop
+            allowed, reason = True, "abort requests are always forwarded to the authorised safety path"
         else:
             try:
                 import hydra_umc_sdk  # type: ignore[import-not-found]
@@ -357,7 +363,7 @@ def evaluate_capability_call(manifest: dict[str, Any], request: CapabilityCallRe
                             f"unknown observed_machine_state {request.observed_machine_state!r} - expected one of {[s.value for s in MachineState]}"
                         ) from exc
 
-                phase = JobPhase.ABORT if mode == "abort" else JobPhase.PROCESS
+                phase = JobPhase.PROCESS
                 try:
                     job = BridgeJob(
                         job_id=request.job_id,
@@ -380,7 +386,7 @@ def evaluate_capability_call(manifest: dict[str, Any], request: CapabilityCallRe
     evidence_errors: list[str] = []
     if request.evidence is not None:
         evidence_errors = validate_against_json_schema_subset(manifest.get("evidenceSchema"), request.evidence)
-        if evidence_errors:
+        if evidence_errors and mode != "abort":
             allowed = False
             reason = f"{reason}; evidence does not match this adapter's own evidenceSchema"
 

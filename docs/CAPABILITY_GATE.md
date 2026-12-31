@@ -58,19 +58,15 @@ negative and pass every freshness check); a little clock skew is allowed.
    `operational`/`supervised`/`ready`/`any`) is a DIFFERENT axis from
    `--cell-state` below (HYDRA-UMC-SDK's own generic `READY`/`INHIBITED`/
    `FAULT`/`SAFE_STOP` motion-gate state) - a capability can require
-   both a specific cell mode AND a READY cell at the same time. This
-   check is deliberately uniform across `write` AND `abort` - a real
-   adapter that wants its own abort capability exempt from confirmation
-   or cell-mode restrictions declares `requiresHumanConfirmation: false`/
-   `requiredCellState: "any"` for it (every real fixture in this repo
-   already does exactly that); the code itself never assumes "abort is
-   exempt" (found while reading the code).
-5. **Only then does `write`/`abort` go through the real SDK gate.** A
-   real `BridgeJob` is built from the request and passed to
-   HYDRA-UMC-SDK's own `evaluate_job(job, cell_state)`:
-   - `abort` maps to `JobPhase.ABORT` - always forwarded to the
-     authorised safety path, exactly like a real bridge's own abort
-     request.
+   both a specific cell mode AND a READY cell at the same time. An `abort`
+   asks to stop, so nothing about the state of the cell refuses it: the cell
+   mode, the required safety gates and the cell state are not checked for it,
+   neither is HYDRA-UMC-SDK needed. Its permission, its confirmation (when the
+   manifest declares one) and the age of the request still are. An allowed
+   abort is answered even if it cannot be recorded in the audit file.
+5. **Only then does `write` go through the real SDK gate** (an `abort` that
+   passed step 4 is allowed there and then). A real `BridgeJob` is built from
+   the request and passed to HYDRA-UMC-SDK's own `evaluate_job(job, cell_state)`:
    - `write` maps to a single stand-in `JobPhase.PROCESS`. HYDRA-UMC-SDK's
      own `JobPhase` enum (PREPARE/LOAD/PROCESS/UNLOAD/COMPLETE/ABORT)
      models a physical-motion bridge's own job lifecycle, which an
@@ -78,9 +74,8 @@ negative and pass every freshness check); a little clock skew is allowed.
      not naturally have - finer job-phase granularity stays each real
      bridge's own concern, not this shared boundary's. This is a
      deliberate, named simplification, not a full job-lifecycle tracker.
-   - Either way, the actual allow/deny rule is HYDRA-UMC-SDK's own,
-     unmodified: the cell must be `READY` and (for anything but abort)
-     the external machine must be `IDLE`.
+   - The actual allow/deny rule is HYDRA-UMC-SDK's own, unmodified: the cell
+     must be `READY` and the external machine must be `IDLE`.
 6. **Evidence, if supplied, is checked against `evidenceSchema`.** An
    optional `evidence` payload on the request is validated with
    `schema.py`'s own `validate_against_json_schema_subset()` and folds

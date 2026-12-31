@@ -17,7 +17,8 @@ It is the gate of `sdk_gate.py` (which is the gate of HYDRA-UMC-SDK) with three 
     evaluated. The role travels in the token: `admin` and `operator` may ask for a decision, `viewer` may only read the audit. The one way to answer a
     caller with no identity is the switch `--allow-loopback-no-identity` (off by default), accepted only on a loopback address. Each recorded decision
     carries who asked (`caller`).
-  * Every decision is appended to the audit chain (`gate_audit.py`) BEFORE the answer is given; if the line cannot be written the answer is a denial.
+  * Every decision is appended to the audit chain (`gate_audit.py`) BEFORE the answer is given; if the line cannot be written the answer is a denial,
+    except for an allowed abort, which is answered all the same (`auditSeq` is null) and written to the error log.
   * With a cell-state provider (`--cell-state-url`, the `GET /state` of HYDRA-UMC-SAFETY-ZONES or any service that answers
     `{"state": ..., "timestamp_utc": ...}`) the SDK cell state is READ by the service and the caller's own claim is ignored; a provider that is down,
     answers something unreadable or is older than `--cell-state-max-age-s` is a denial. Without a provider the caller's `cellState` is used and the
@@ -164,17 +165,25 @@ def _decide(config: "GateServiceConfig", body: dict[str, Any], caller: Identity 
     if manifest is None:
         decision["reason"] = f"no registered adapter {adapter_id!r}"
         return decision
+    abort = any(
+        isinstance(item, dict) and item.get("name") == capability and item.get("mode") == "abort" for item in manifest.get("capabilities", [])
+    )
+    decision["abort"] = abort
     if config.cell_state is not None:
         try:
             cell_state, _at = config.cell_state()
         except CellStateError as exc:
-            decision["reason"] = str(exc)
             decision["cellStateSource"] = "observed"
-            return decision
+            if not abort:
+                decision["reason"] = str(exc)
+                return decision
+            cell_state = "FAULT"  # no reading: assume the worst, which never refuses an abort
         decision["cellStateSource"] = "observed"
     else:
         cell_state = _text(body, "cellState")
         decision["cellStateSource"] = "attested"
+    if abort and not cell_state.strip():
+        cell_state = "FAULT"  # the caller gave none: an abort does not depend on it
     gates = body.get("satisfiedSafetyGates")
     observed_cell = cell_state if config.cell_state is not None else None
     job_id = body.get("jobId")
@@ -497,9 +506,13 @@ def make_handler(config: GateServiceConfig) -> type[BaseHTTPRequestHandler]:
             try:
                 record = config.audit.append(decision)
             except GateAuditError as exc:
-                config.count(False)
-                self._send_json(503, {"allowed": False, "reason": f"the decision could not be recorded, so it is a denial: {exc}"})
-                return
+                if not (decision["allowed"] and decision.get("abort")):
+                    config.count(False)
+                    self._send_json(503, {"allowed": False, "reason": f"the decision could not be recorded, so it is a denial: {exc}"})
+                    return
+                # a stop is not held back by a full or read-only disk; what could not be recorded is left in the log
+                print(f"gate: an allowed abort could not be recorded ({exc}): {json.dumps(decision)}", file=sys.stderr, flush=True)
+                record = {"seq": None}
             config.count(bool(decision["allowed"]))
             _forward_to_lake(config, decision, int(time.time() * 1000))
             answer = {k: decision[k] for k in ("allowed", "reason", "evidenceErrors", "observed", "machineStateSource", "cellStateSource", "confirmation")}
