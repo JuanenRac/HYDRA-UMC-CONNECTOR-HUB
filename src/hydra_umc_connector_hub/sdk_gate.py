@@ -37,14 +37,14 @@ reads:
   COMPLETE/ABORT) models a physical-motion bridge's own job lifecycle,
   which an arbitrary adapter capability (a PLC write, a print-job start)
   does not naturally have. This module maps a manifest capability's own
-  `mode` onto only two of those phases: `abort` -> `JobPhase.ABORT`
-  (always forwarded to the authorised safety path, exactly like a real
-  bridge's own abort request), and `write` -> a single stand-in
-  `JobPhase.PROCESS` (any non-abort action still needs a READY cell and
-  an IDLE machine before it proceeds; finer job-phase granularity is
-  bridge-specific and stays each bridge's own concern, not this shared
-  boundary's). This simplification is named here explicitly so nobody
-  mistakes this module for a full job-lifecycle tracker - it is not one.
+  `mode` like this: an `abort` capability is allowed as soon as its own
+  declared permission and confirmation hold (the state of the cell never
+  refuses a stop), and `write` maps onto a single stand-in
+  `JobPhase.PROCESS` (it still needs a READY cell and an IDLE machine before
+  it proceeds; finer job-phase granularity is bridge-specific and stays each
+  bridge's own concern, not this shared boundary's). This simplification is
+  named here explicitly so nobody mistakes this module for a full
+  job-lifecycle tracker - it is not one.
 - Evidence-shape checking (`evidenceSchema`) is a real, separate,
   composable step - `evaluate_capability_call()` only folds it into the
   final decision when the caller actually supplies an `evidence` payload
@@ -67,12 +67,9 @@ separately), a human having explicitly confirmed, and every one of the
 manifest's own required safety gates being currently satisfied. Every
 one of these is fail-closed and independent: dropping any single one
 denies the call, matching the stated acceptance criterion.
-This is deliberately NOT a special case for `mode == "abort"` - a real
-adapter that wants its own abort capability to skip confirmation/cell-
-mode restrictions simply declares `requiresHumanConfirmation: false`/
-`requiredCellState: "any"` for it (every real fixture in this repo
-already does exactly that), which this uniform check honours without
-the code itself ever assuming "abort is exempt".
+An `abort` is the one exception: `requiredCellState` and `requiredSafetyGates`
+are not checked for it, since asking to stop must work with the cell stopped,
+in fault or unreadable.
 
 F07 (2 of its 5 named scenarios were found not implemented at all,
 not merely untested): a
