@@ -223,7 +223,7 @@ HYDRA-UMC-CONNECTOR-HUB/
 │   ├── jwks.py                                  用于 EdDSA 令牌的 SERVER 公钥（带缓存）
 │   ├── certification.py ledger.py               封存哈希链中的认证记录
 │   └── cli.py                                   validate, catalog, serve-catalog, gate, certify
-├── tests/                                       188 项测试
+├── tests/                                       409 项测试
 ├── docs/                                        清单、关口、认证与成熟度指南
 ├── fixtures/                                    十个真实的适配器清单及无效示例
 ├── schemas/                                     已发布的 JSON Schema
