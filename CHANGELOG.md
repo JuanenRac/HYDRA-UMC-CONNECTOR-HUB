@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- READMEs: the number of automated tests is the one of the last run on GitHub (409), and 41 of them are skipped without the `[sdk]` extra.
+
 ## [0.2.5] - An abort is never refused because of the cell
 
 ### Fixed

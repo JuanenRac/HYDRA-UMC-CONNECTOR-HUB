@@ -19,7 +19,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Language-Python%203.11%2B-blue.svg" alt="Language">
   <img src="https://img.shields.io/badge/Core-stdlib%20only-brightgreen.svg" alt="Core">
   <img src="https://img.shields.io/badge/Deliveries-4%20of%204-367BF5.svg" alt="Deliveries">
-  <img src="https://img.shields.io/badge/Tests-403%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-409%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.2.5-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-functional-0F6CBD.svg" alt="Maturity">
 </p>
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 > main. Voir [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md) pour la
 > surface de commandes exacte qui existe aujourd'hui.
 
-> **Vérification d'honnêteté - ce qui fonctionne réellement aujourd'hui :** le schéma/validateur de manifeste (`schema.py`), le catalogue en lecture seule (`registry.py`, `catalog_server.py`), l'intégration de la porte de sécurité du SDK (`sdk_gate.py`, appelant le propre `evaluate_job()` réel de `HYDRA-UMC-SDK` sur un checkout réellement installé, jamais une simulation), le journal de certification (`certification.py`), et la CLI (`cli.py`) sont réels et couverts par 188 tests qui passent (`pytest tests/`, avec l'extra optionnel `[sdk]` installé - 34 sont ignorés sans lui). `certify` enregistre une évidence attestée par un humain mais ne la vérifie explicitement pas de façon indépendante contre du matériel réel - il n'y a aucune machine physique derrière aucune des 10 fixtures, et aucun adaptateur ici n'a jamais été utilisé pour réellement parler à un vrai appareil. `catalog`/`serve-catalog` sont GET-only par construction (`catalog_server.py` n'a aucun `do_POST`/`do_PUT`). Voir l'encart Statut ci-dessus et `CHANGELOG.md` pour ce qui a été exactement livré jusqu'à présent.
+> **Vérification d'honnêteté - ce qui fonctionne réellement aujourd'hui :** le schéma/validateur de manifeste (`schema.py`), le catalogue en lecture seule (`registry.py`, `catalog_server.py`), l'intégration de la porte de sécurité du SDK (`sdk_gate.py`, appelant le propre `evaluate_job()` réel de `HYDRA-UMC-SDK` sur un checkout réellement installé, jamais une simulation), le journal de certification (`certification.py`), et la CLI (`cli.py`) sont réels et couverts par 409 tests qui passent (`pytest tests/`, avec l'extra optionnel `[sdk]` installé - 41 sont ignorés sans lui). `certify` enregistre une évidence attestée par un humain mais ne la vérifie explicitement pas de façon indépendante contre du matériel réel - il n'y a aucune machine physique derrière aucune des 10 fixtures, et aucun adaptateur ici n'a jamais été utilisé pour réellement parler à un vrai appareil. `catalog`/`serve-catalog` sont GET-only par construction (`catalog_server.py` n'a aucun `do_POST`/`do_PUT`). Voir l'encart Statut ci-dessus et `CHANGELOG.md` pour ce qui a été exactement livré jusqu'à présent.
 
 > **État de la sûreté et de la cybersécurité :** cet écosystème n'est pas un système de sécurité certifié. Il n'existe pas encore de chaîne d'E-STOP matérielle, ni de limites ou de verrouillages imposés par le firmware; des commandes de mouvement n'ont déplacé de vraies machines que sur une imprimante 3D et une machine de placement (pick and place), pas sur une CNC ni un laser, et aucun arrêt ici n'est une fonction de sécurité ; les images de firmware sont contrôlées par CRC-32 et une signature Ed25519, et une compilation de version refuse les clés de développement publiées (les chargeurs d'URTC derrière le relais n'utilisent plus de clé partagée : la carte principale vérifie un enregistrement Ed25519 contre une table de clés publiques, et une carte d'extension n'installe une image que si la carte principale lui a confirmé cette image exacte) ; TLS et TLS mutuel sont optionnels et désactivés par défaut ; aucune carte propre n'a encore été assemblée ni testée. Lisez la [base de sécurité](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) et le [modèle de menaces](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) avant de vous fier à une affirmation d'ici pour la sécurité d'une personne.
 
@@ -53,7 +53,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.2.5` |
 | Maturité | Fonctionnel |
-| Tests | 403 (`python -m pytest -q tests`) |
+| Tests | 409 (`python -m pytest -q tests`) |
 | Technologie | Python 3.11+ / JSON Schema (hand-written structural validator, no jsonschema dependency) / http.server (stdlib-only real read-only catalog endpoint) / HYDRA-UMC-SDK (optional, real safety-gate integration via evaluate_job()) |
 | Cible | Le PC de la personne qui l'utilise |
 | Sur matériel réel | Sans objet : rien ici ne s'exécute sur du matériel |
@@ -69,7 +69,7 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Domaine | État | Ce que cela veut dire ici |
 |---|---|---|
 | Logiciel | 🟡 | Fonctionne pour son usage principal ; la vérification d'honnêteté de ce README liste ce qui manque encore |
-| Tests | 🟢 | 403 tests automatiques, exécutés à chaque modification |
+| Tests | 🟢 | 409 tests automatiques, exécutés à chaque modification |
 | Matériel réel | ⚪ | Sans objet : rien ici ne s'exécute sur du matériel |
 | Déploiement | 🟠 | Publié comme release ; l'installation sur une machine propre est documentée mais non consignée |
 | Documentation | 🟢 | README en huit langues, vérifié par rapport au manifeste à chaque modification |
@@ -303,7 +303,7 @@ suite de tests locale complète.
 
 ## 🧪 Tests
 
-403 tests automatiques s'exécutent avec `python -m pytest -q tests` (39 d'entre eux exigent l'extra `sdk` et sont ignorés sans lui) : le schéma et le JSON Schema publié, le catalogue, la porte du SDK, la chaîne de certification, la ligne de commande et les entrées hostiles. Ni matériel ni réseau extérieur.
+409 tests automatiques s'exécutent avec `python -m pytest -q tests` (39 d'entre eux exigent l'extra `sdk` et sont ignorés sans lui) : le schéma et le JSON Schema publié, le catalogue, la porte du SDK, la chaîne de certification, la ligne de commande et les entrées hostiles. Ni matériel ni réseau extérieur.
 
 La CI exécute `HYDRA_UMC_CI=1 python tools/ci_validate.py`, qui vérifie le manifeste, les documents, les huit README et les images.
 
