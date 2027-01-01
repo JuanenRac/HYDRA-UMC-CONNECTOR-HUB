@@ -334,7 +334,7 @@ HYDRA-UMC-CONNECTOR-HUB/
 │   ├── jwks.py                                  EdDSA トークン用の SERVER 公開鍵（キャッシュ付き）
 │   ├── certification.py ledger.py               封印されたハッシュチェーンの認証記録
 │   └── cli.py                                   validate, catalog, serve-catalog, gate, certify
-├── tests/                                       188 件
+├── tests/                                       409 件
 ├── docs/                                        マニフェスト、ゲート、認証、成熟度のガイド
 ├── fixtures/                                    実際のアダプターマニフェスト 10 件と無効な例
 ├── schemas/                                     公開された JSON スキーマ

@@ -339,7 +339,7 @@ HYDRA-UMC-CONNECTOR-HUB/
 │   ├── jwks.py                                  les clés publiques du SERVER pour les jetons EdDSA, en cache
 │   ├── certification.py ledger.py               enregistrements de certification dans une chaîne de hachage scellée
 │   └── cli.py                                   validate, catalog, serve-catalog, gate, certify
-├── tests/                                       188 tests
+├── tests/                                       409 tests
 ├── docs/                                        guides du manifeste, de la porte, de la certification et de la maturité
 ├── fixtures/                                    dix vrais manifestes d'adaptateur et les invalides
 ├── schemas/                                     le JSON Schema publié
